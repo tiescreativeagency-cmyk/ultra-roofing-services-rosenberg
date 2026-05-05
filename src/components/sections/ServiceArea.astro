@@ -1,0 +1,16 @@
+---
+import { site } from '../../content/site';
+---
+
+<section class="section section--dark" id="service-area" aria-labelledby="area-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.serviceArea.eyebrow}</p>
+			<h2 id="area-heading">{site.sectionCopy.serviceArea.heading}</h2>
+			<p class="muted">{site.sectionCopy.serviceArea.lead}</p>
+		</div>
+		<div class="chips">
+			{site.serviceAreas.map((a) => <span class="chip">{a}</span>)}
+		</div>
+	</div>
+</section>

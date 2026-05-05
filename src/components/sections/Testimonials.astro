@@ -1,0 +1,39 @@
+---
+import { site } from '../../content/site';
+---
+
+<section class="section" id="testimonials" aria-labelledby="reviews-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.testimonials.eyebrow}</p>
+			<h2 id="reviews-heading">{site.sectionCopy.testimonials.heading}</h2>
+			<p class="muted">{site.sectionCopy.testimonials.lead}</p>
+		</div>
+		<div class="card-grid card-grid--2">
+			{
+				site.testimonials.map((t) => (
+					<blockquote class="card quote-card">
+						<p>{t.quote}</p>
+						<footer>
+							<cite>
+								<strong>— {t.author}</strong>
+								<span class="muted"> · {t.context}</span>
+							</cite>
+						</footer>
+					</blockquote>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.quote-card cite {
+		font-style: normal;
+		font-size: 0.9375rem;
+	}
+
+	.quote-card footer {
+		margin-top: var(--space-md);
+	}
+</style>

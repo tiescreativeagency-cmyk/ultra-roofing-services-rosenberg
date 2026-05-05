@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { site } from '../content/site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** URL path for canonical & og:url, e.g. `/why-us`. Default `/` (homepage). */
+	pathname?: string;
+	/** Set false on pages that do not include the FAQ section (avoids misleading FAQ rich results). */
+	includeFaqSchema?: boolean;
+}
+
+const {
+	title = site.pageTitle,
+	description = site.description,
+	pathname: pathnameProp,
+	includeFaqSchema = true,
+} = Astro.props;
+
+const pathname =
+	pathnameProp === undefined || pathnameProp === '/' || pathnameProp === ''
+		? '/'
+		: pathnameProp.startsWith('/')
+			? pathnameProp
+			: `/${pathnameProp}`;
+
+const baseUrl = site.url.replace(/\/$/, '');
+const canonical = pathname === '/' ? `${baseUrl}/` : `${baseUrl}${pathname}`;
+const ogImage = `${baseUrl}/og-image.jpg`;
+
+const address: Record<string, string> = {
+	'@type': 'PostalAddress',
+	addressLocality: site.address.addressLocality,
+	addressRegion: site.address.addressRegion,
+	postalCode: site.address.postalCode,
+	addressCountry: site.address.addressCountry,
+};
+if (site.address.streetAddress) {
+	address.streetAddress = site.address.streetAddress;
+}
+
+const homeUrl = `${baseUrl}/`;
+const roofingId = `${homeUrl}#roofing`;
+const faqId = `${homeUrl}#faq`;
+
+const roofingContractor = {
+	'@type': 'RoofingContractor',
+	'@id': roofingId,
+	name: site.name,
+	description: site.description,
+	url: site.url,
+	telephone: site.phoneE164,
+	email: site.email,
+	address,
+	geo: {
+		'@type': 'GeoCoordinates',
+		latitude: site.geo.latitude,
+		longitude: site.geo.longitude,
+	},
+	hasMap: site.googleMapsUrl,
+	sameAs: [site.googleMapsUrl],
+	areaServed: site.serviceAreas.map((name) => ({ '@type': 'Place', name })),
+	knowsAbout: [...site.knowsAbout],
+};
+
+const faqPage = {
+	'@type': 'FAQPage',
+	'@id': faqId,
+	mainEntity: site.faq.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: item.a,
+		},
+	})),
+};
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': includeFaqSchema
+		? [roofingContractor, faqPage]
+		: [
+				roofingContractor,
+				{
+					'@type': 'WebPage',
+					'@id': `${canonical}#webpage`,
+					url: canonical,
+					name: title,
+					description,
+					isPartOf: { '@id': roofingId, '@type': 'RoofingContractor' },
+				},
+			],
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to main content</a>
+		<SiteHeader />
+		<main id="main">
+			<slot />
+		</main>
+		<SiteFooter />
+		<StickyCta />
+	</body>
+</html>

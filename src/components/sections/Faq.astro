@@ -1,0 +1,25 @@
+---
+import { site } from '../../content/site';
+---
+
+<section class="section section--muted faq" id="faq" aria-labelledby="faq-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.faq.eyebrow}</p>
+			<h2 id="faq-heading">{site.sectionCopy.faq.heading}</h2>
+			<p class="muted">{site.sectionCopy.faq.lead}</p>
+		</div>
+		<div class="faq__list">
+			{
+				site.faq.map((item, i) => (
+					<details name="faq" id={`faq-${i}`}>
+						<summary>{item.q}</summary>
+						<p class="faq__a" id={`faq-a-${i}`}>
+							{item.a}
+						</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>

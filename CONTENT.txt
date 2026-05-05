@@ -1,0 +1,31 @@
+Ultra Roofing Services Rosenberg — content & launch checklist
+============================================================
+
+Edit copy and contact details in ONE place first:
+  src/content/site.ts
+
+That file controls headlines, services, FAQ, hours, phone, email, service areas, nav labels,
+Google Maps / Business Profile URL (googleMapsUrl), map coordinates (geo), pageTitle + meta description,
+sectionCopy (per-section intros), knowsAbout (schema topics), and FAQ text used for FAQPage JSON-LD.
+
+When you have a real domain, update the BASE URL in ALL of these so they stay in sync:
+  - src/content/site.ts     → site.url
+  - astro.config.mjs        → site
+  - public/sitemap.xml      → <loc>…</loc>
+  - public/robots.txt       → Sitemap: …
+
+Open Graph / social previews reference:
+  {your domain}/og-image.jpg
+Add that image to public/og-image.jpg when you have a branded graphic (optional).
+
+Optional: This project folder name has a trailing space (“Ultra Roofing Services Rosenberg ”). Renaming the folder on disk avoids odd paths in some tools.
+
+Hero background:
+  public/hero-background.mp4 — full-bleed looping video in the hero (muted, autoplay).
+  Optional: public/hero-background.gif — earlier GIF fallback (not used on the page now).
+
+To replace the clip: overwrite public/hero-background.mp4 (keep the filename or update Hero.astro).
+
+Commands:
+  npm run dev     — local preview
+  npm run build   — output in dist/ for upload to any static host

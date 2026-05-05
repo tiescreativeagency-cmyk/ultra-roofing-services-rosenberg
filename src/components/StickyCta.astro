@@ -1,0 +1,64 @@
+---
+import { site } from '../content/site';
+---
+
+<div class="sticky-cta" aria-label="Quick actions">
+	<a class="sticky-cta__call btn btn--primary" href={`tel:${site.phoneE164}`}>
+		<span class="sticky-cta__icon" aria-hidden="true">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path
+					d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"
+					fill="currentColor"></path>
+			</svg>
+		</span>
+		Call now
+	</a>
+	<a class="sticky-cta__estimate btn btn--ghost" href="#contact"> Free estimate </a>
+</div>
+
+<style>
+	.sticky-cta {
+		display: none;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 40;
+		padding: var(--space-sm);
+		padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+		background: rgba(13, 17, 23, 0.96);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border-top: 1px solid var(--color-border-light);
+		gap: var(--space-sm);
+		align-items: stretch;
+	}
+
+	@media (max-width: 899px) {
+		.sticky-cta {
+			display: flex;
+		}
+	}
+
+	.sticky-cta__call,
+	.sticky-cta__estimate {
+		flex: 1;
+		min-height: 3rem;
+	}
+
+	.sticky-cta__call {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+
+	.sticky-cta__icon {
+		display: flex;
+	}
+
+	.sticky-cta__estimate {
+		border-color: var(--color-border-light);
+		color: var(--color-text-on-dark);
+	}
+</style>

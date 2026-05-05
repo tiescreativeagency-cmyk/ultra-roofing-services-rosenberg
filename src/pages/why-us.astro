@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhyUs from '../components/sections/WhyUs.astro';
+import { site } from '../content/site';
+
+const title = `Why hire us | ${site.name}`;
+const whyDescription =
+	site.whyUs.intro.length > 160 ? `${site.whyUs.intro.slice(0, 157).trim()}…` : site.whyUs.intro;
+---
+
+<Layout title={title} description={whyDescription} pathname="/why-us" includeFaqSchema={false}>
+	<WhyUs headingLevel="h1" />
+</Layout>

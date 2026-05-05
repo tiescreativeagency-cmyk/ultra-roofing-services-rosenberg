@@ -1,0 +1,73 @@
+---
+import { site } from '../../content/site';
+---
+
+<section class="section" id="services" aria-labelledby="services-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.services.eyebrow}</p>
+			<h2 id="services-heading">{site.sectionCopy.services.heading}</h2>
+			<p class="muted">{site.sectionCopy.services.lead}</p>
+		</div>
+		<div class="services-list">
+			{
+				site.services.map((s) => (
+					<article class="card service-block">
+						<div class="service-block__head">
+							<h3>{s.title}</h3>
+						</div>
+						<div class="service-block__body">
+							<p class="muted">{s.description}</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+	}
+
+	.service-block {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-sm);
+		text-align: left;
+	}
+
+	.service-block__head h3 {
+		margin-bottom: 0;
+	}
+
+	.service-block__body {
+		margin: 0;
+	}
+
+	.service-block__body p {
+		margin-bottom: 0;
+	}
+
+	@media (min-width: 768px) {
+		.service-block {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--space-lg);
+			padding-block: var(--space-md);
+		}
+
+		.service-block__head {
+			flex: 0 0 min(32%, 17.5rem);
+		}
+
+		.service-block__body {
+			flex: 1;
+			min-width: 0;
+		}
+	}
+</style>

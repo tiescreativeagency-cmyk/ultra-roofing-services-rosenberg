@@ -1,0 +1,74 @@
+---
+import { site } from '../../content/site';
+---
+
+<section class="section section--dark" id="contact" aria-labelledby="contact-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.contact.eyebrow}</p>
+			<h2 id="contact-heading">{site.sectionCopy.contact.heading}</h2>
+			<p class="muted">{site.sectionCopy.contact.lead}</p>
+		</div>
+		<div class="contact-block">
+			<div>
+				<ul class="contact-list">
+					<li>
+						<strong>Phone</strong>
+						<a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a>
+					</li>
+					<li>
+						<strong>Email</strong>
+						<a href={`mailto:${site.email}`}>{site.email}</a>
+					</li>
+					<li>
+						<strong>Based in</strong>
+						<span>
+							{site.address.addressLocality}, {site.address.addressRegion} · serving Fort Bend County
+						</span>
+					</li>
+				</ul>
+				<div class="btn-row">
+					<a class="btn btn--primary" href={`tel:${site.phoneE164}`}>Call now</a>
+					<a class="btn btn--ghost" href={`mailto:${site.email}`}>Email us</a>
+				</div>
+			</div>
+			<div>
+				<h3 class="h-contact">Hours</h3>
+				<ul class="hours-plain">
+					{site.hours.map((h) => <li>{h}</li>)}
+				</ul>
+				<h3 class="h-contact" style="margin-top: var(--space-md);">Service area</h3>
+				<p class="muted" style="margin-bottom: 0;">
+					{site.serviceAreas.join(' · ')}
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.h-contact {
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		margin-bottom: var(--space-sm);
+		color: var(--color-text-on-dark);
+	}
+
+	.hours-plain {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		color: var(--color-text-on-dark-muted);
+	}
+
+	.hours-plain li {
+		margin-bottom: 0.35rem;
+	}
+
+	.contact-list span {
+		color: var(--color-text-on-dark);
+		font-weight: 600;
+		font-size: 1.0625rem;
+		display: block;
+	}
+</style>

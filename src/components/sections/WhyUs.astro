@@ -1,0 +1,49 @@
+---
+import { site } from '../../content/site';
+
+interface Props {
+	/** Use `h1` on the dedicated /why-us page; default `h2` when embedded (unused now). */
+	headingLevel?: 'h1' | 'h2';
+}
+
+const { headingLevel = 'h2' } = Astro.props;
+---
+
+<section class="section section--muted" id="why-us" aria-labelledby="why-heading">
+	<div class="container">
+		<div class="section__intro">
+			<p class="section__eyebrow">{site.sectionCopy.whyUs.eyebrow}</p>
+			{
+				headingLevel === 'h1' ? (
+					<h1 id="why-heading">{site.sectionCopy.whyUs.heading}</h1>
+				) : (
+					<h2 id="why-heading">{site.sectionCopy.whyUs.heading}</h2>
+				)
+			}
+			<p class="muted">{site.whyUs.intro}</p>
+		</div>
+		<div class="card-grid card-grid--2" style="margin-bottom: var(--space-lg);">
+			{
+				site.whyUs.points.map((p) => (
+					<article class="card">
+						<h3>{p.title}</h3>
+						<p class="muted">{p.text}</p>
+					</article>
+				))
+			}
+		</div>
+		<div class="card">
+			<h3 style="margin-bottom: var(--space-md);">{site.whyUs.steps.title}</h3>
+			<div class="steps">
+				{
+					site.whyUs.steps.items.map((step) => (
+						<div class="step">
+							<h4>{step.title}</h4>
+							<p class="muted">{step.text}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
